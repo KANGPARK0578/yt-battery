@@ -1,144 +1,259 @@
 {
- "lastCollectedAt": "2026-12-01T08:10:08+09:00",
- "lastCollectedText": "2026-12-01 08:10",
+ "lastCollectedAt": "2026-12-01T08:14:26+09:00",
+ "lastCollectedText": "2026-12-01 08:14",
  "latest": [
   {
    "name": "YT621",
    "soc": 54.0,
    "acc": 0,
-   "dataTime": "2026-12-01 07:38:38"
+   "dataTime": "2026-12-01 07:38:38",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT615",
    "soc": 61.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:50"
+   "dataTime": "2026-12-01 08:14:20",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT631",
    "soc": 64.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:10:00"
+   "dataTime": "2026-12-01 08:14:00",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT630",
-   "soc": 68.0,
+   "soc": 67.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:41"
+   "dataTime": "2026-12-01 08:14:11",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT699",
    "soc": 72.8,
    "acc": null,
-   "dataTime": "2026-11-30 21:47:45"
+   "dataTime": "2026-11-30 21:47:45",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT611",
-   "soc": 74.0,
+   "soc": 73.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:59"
+   "dataTime": "2026-12-01 08:13:59",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT625",
    "soc": 74.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:33"
+   "dataTime": "2026-12-01 08:12:34",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT619",
-   "soc": 78.0,
+   "soc": 77.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:56"
+   "dataTime": "2026-12-01 08:13:56",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT620",
    "soc": 79.0,
    "acc": 0,
-   "dataTime": "2026-12-01 07:50:12"
+   "dataTime": "2026-12-01 07:50:12",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
+  },
+  {
+   "name": "YT623",
+   "soc": 81.0,
+   "acc": 1,
+   "dataTime": "2026-12-01 08:13:53",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT627",
    "soc": 81.0,
    "acc": 0,
-   "dataTime": "2026-11-30 12:27:22"
-  },
-  {
-   "name": "YT623",
-   "soc": 82.0,
-   "acc": 1,
-   "dataTime": "2026-12-01 08:10:02"
+   "dataTime": "2026-11-30 12:27:22",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT626",
-   "soc": 83.0,
+   "soc": 82.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:55"
+   "dataTime": "2026-12-01 08:13:55",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT628",
    "soc": 84.0,
    "acc": 0,
-   "dataTime": "2026-12-01 07:35:08"
+   "dataTime": "2026-12-01 07:35:08",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT622",
    "soc": 85.0,
    "acc": 0,
-   "dataTime": "2026-11-30 19:37:03"
+   "dataTime": "2026-11-30 19:37:03",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT618",
    "soc": 87.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:54"
+   "dataTime": "2026-12-01 08:13:54",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT614",
    "soc": 88.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:39"
+   "dataTime": "2026-12-01 08:14:09",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT616",
    "soc": 90.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:10:00"
+   "dataTime": "2026-12-01 08:14:00",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT617",
-   "soc": 92.0,
+   "soc": 91.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:43"
+   "dataTime": "2026-12-01 08:14:13",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT629",
    "soc": 94.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:45"
+   "dataTime": "2026-12-01 08:14:15",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT612",
    "soc": 94.0,
    "acc": 0,
-   "dataTime": "2026-12-01 07:39:11"
+   "dataTime": "2026-12-01 07:39:11",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT613",
    "soc": 94.0,
    "acc": 0,
-   "dataTime": "2026-12-01 07:35:55"
+   "dataTime": "2026-12-01 07:35:55",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT632",
    "soc": 98.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:49"
+   "dataTime": "2026-12-01 08:14:19",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   },
   {
    "name": "YT624",
-   "soc": 99.0,
+   "soc": 98.0,
    "acc": 1,
-   "dataTime": "2026-12-01 08:09:34"
+   "dataTime": "2026-12-01 08:14:04",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
   }
  ],
  "snapshot": {
