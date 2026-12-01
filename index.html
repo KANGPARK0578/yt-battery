@@ -15,7 +15,7 @@
   header{background:var(--brand);color:#fff;padding:14px 16px 12px}
   header h1{margin:0;font-size:18px;font-weight:700}
   header .meta{margin-top:4px;font-size:12px;opacity:.85}
-  .wrap{max-width:720px;margin:0 auto;padding:12px}
+  .wrap{max-width:920px;margin:0 auto;padding:12px}
   .stale{background:#fff3cd;color:#7a5200;border:1px solid #f1d48a;border-radius:10px;
          padding:10px 12px;font-size:13px;margin-bottom:10px;display:none}
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
@@ -46,6 +46,20 @@
   .danger .pct{color:var(--danger)} .danger{background:#fff6f6}
   .warn .pct{color:var(--warn)}
   .lag .nm small{color:var(--warn)}
+  .mtabs{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .mtabs .mt{flex:1;border:1px solid var(--line);background:var(--card);padding:11px 0;font-size:15px;font-weight:700;border-radius:10px;color:var(--sub);cursor:pointer}
+  .mtabs .mt.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .mtabs .rf{flex:none;border:1px solid var(--line);background:var(--card);padding:11px 12px;font-size:13px;border-radius:10px;cursor:pointer;color:var(--ink);font-weight:600}
+  .mtabs .rf:disabled{opacity:.5}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px;position:relative}
+  .tile .tn{font-weight:700;font-size:14px}.tile .tr{position:absolute;top:7px;right:8px;font-size:10.5px;color:var(--muted)}
+  .tile .tp{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin:1px 0 3px}
+  .tile .tb{height:6px;background:#edf0f4;border-radius:4px;overflow:hidden}.tile .tb i{display:block;height:100%}
+  .tile .ts{font-size:10.5px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:4px}
+  .tile.danger{background:#fff6f6;border-color:#f3c2c2}.tile.danger .tp{color:var(--danger)}.tile.warn .tp{color:var(--warn)}
+  .tile.lag .ts span:first-child{color:var(--warn)}
+  @media (max-width:520px){.grid{grid-template-columns:repeat(3,1fr)}.tile .tp{font-size:19px}.mtabs .mt{font-size:13.5px}}
   /* 충전기 현황 (LS-Link 실시간) */
   .cp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
   .cp h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline}
@@ -88,6 +102,13 @@
   <div class="meta" id="meta">불러오는 중…</div>
 </header>
 <div class="wrap">
+  <div class="mtabs">
+    <button class="mt on" id="mBat" onclick="setMain('bat')">🔋 배터리 잔량</button>
+    <button class="mt" id="mChg" onclick="setMain('chg')">🔌 충전기 현황</button>
+    <button class="rf" id="rf" onclick="refreshNow()">↻ 지금 불러오기</button>
+  </div>
+  <div id="paneChg" style="display:none"><div class="cp" id="cp"><div class="empty">충전기 정보를 불러오는 중…</div></div></div>
+  <div id="paneBat">
   <div class="stale" id="stale"></div>
   <div class="cards">
     <div class="card"><div class="v" id="cCount">-</div><div class="l">대수</div></div>
@@ -95,7 +116,6 @@
     <div class="card" id="cLowCard"><div class="v" id="cLow">-</div><div class="l" id="cLowL">충전 필요</div></div>
     <div class="card"><div class="v" id="cMin">-</div><div class="l" id="cMinL">최저</div></div>
   </div>
-  <div class="cp" id="cp" style="display:none"></div>
   <div class="tabs">
     <button id="tSnap" class="on" onclick="setTab('snap')">2시간 순위</button>
     <button id="tLive" onclick="setTab('live')">실시간 (10분)</button>
@@ -106,8 +126,9 @@
     <button id="sName" onclick="setSort('name')">장비명순</button>
   </div>
   <div class="sec-title" id="secTitle"></div>
-  <div class="list" id="list"></div>
-  <footer>잔량 낮은 순 · 5분마다 자동 새로고침</footer>
+  <div class="grid" id="list"></div>
+  </div>
+  <footer id="foot">5분마다 자동 새로고침 · '지금 불러오기'로 바로 갱신</footer>
 </div>
 </div>
 
@@ -155,17 +176,18 @@
 
   // ===== 충전기 현황 (ELVIS 충전기 상태 → 데스크톱 중계기 → live.json) =====
   var LIVE=null;
-  function loadLive(){ fetch('live.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){ LIVE=d; renderLive(); }).catch(function(){}); }
+  function loadLive(){ return fetch('live.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){ LIVE=d; renderLive(); }).catch(function(){}); }
   function hm(t){ if(!t) return ''; var m=String(t).match(/(\d{2}):(\d{2})/); return m?m[1]+':'+m[2]:''; }
   function renderLive(){
     var el=document.getElementById('cp');
-    if(!LIVE){ el.style.display='none'; return; }
-    el.style.display='block';
+    if(!LIVE){ el.innerHTML='<div class="empty">아직 충전기 정보가 없습니다</div>'; return; }
     var ago=minsAgo(LIVE.pushedAt), warn='';
     if(LIVE.loggedOut) warn='⚠ 데스크톱 크롬의 ELVIS 로그인이 풀렸습니다. 다시 로그인하면 이어서 표시됩니다.';
     else if(ago!==null&&ago>45) warn='⚠ 충전기 정보가 '+Math.round(ago)+'분째 갱신되지 않았습니다. 데스크톱 크롬의 ELVIS 탭을 확인하세요.';
     var on=0, done=0, idle=0;
-    var tiles=(LIVE.chargers||[]).map(function(c){
+    var HIDE={CP09:1,CP10:1,CP11:1,CP12:1};   // YT 외 장비(TH·RS·포터)용 충전기는 숨김
+    var shown=(LIVE.chargers||[]).filter(function(c){ return !HIDE[c.ch]; });
+    var tiles=shown.map(function(c){
       var vs=c.vehs||[], v=vs[0], cls='idle', txt='비어 있음', who='—';
       if(v){ who=v.veh; var s=String(v.stNm||'');
         if(s.indexOf('충전중')>=0){ cls='on'; on++; txt='충전중 '+(v.soc!=null?Math.round(v.soc)+'%':'')+(v.start?' · '+hm(v.start)+'~':''); }
@@ -177,11 +199,18 @@
     }).join('');
     el.innerHTML='<h3>🔌 충전기 현황<small>LS-Link · '+esc(hm(LIVE.pushedAt)||'-')+' 기준</small></h3>'+
       (warn?'<div class="cpw">'+warn+'</div>':'')+
-      (LIVE.loggedOut?'':'<div class="sum">충전중 <b>'+on+'</b> · 완료(분리 대기) <b>'+done+'</b> · 빈 충전기 <b>'+idle+'</b> / '+(LIVE.chargers||[]).length+'</div><div class="cpg">'+tiles+'</div>');
+      (LIVE.loggedOut?'':'<div class="sum">충전중 <b>'+on+'</b> · 완료(분리 대기) <b>'+done+'</b> · 빈 충전기 <b>'+idle+'</b> / '+shown.length+'</div><div class="cpg">'+tiles+'</div>');
   }
 
+  var MAIN='bat';
+  function setMain(m){ MAIN=m; document.getElementById('mBat').className='mt'+(m==='bat'?' on':''); document.getElementById('mChg').className='mt'+(m==='chg'?' on':'');
+    document.getElementById('paneBat').style.display=m==='bat'?'block':'none'; document.getElementById('paneChg').style.display=m==='chg'?'block':'none';
+    if(m==='chg') loadLive(); }
+  function refreshNow(){ var b=document.getElementById('rf'); b.disabled=true; b.textContent='불러오는 중…';
+    Promise.all([load(), loadLive()]).then(function(){ setTimeout(function(){ b.disabled=false; b.textContent='↻ 지금 불러오기'; },600); }); }
+
   function load(){
-    fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ DATA=d; render(); })
+    return fetch('data.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){ DATA=d; render(); })
       .catch(function(){ document.getElementById('meta').textContent='데이터를 불러오지 못했습니다'; });
   }
 
@@ -227,10 +256,11 @@
         dl=diff<0?'<span class="dl down">▼'+(-diff)+'</span>':diff>0?'<span class="dl up">▲'+diff+'</span>':'<span class="dl">–</span>';
       } else dl='<span class="dl"></span>';
       var w=v.soc===null?0:Math.max(2,Math.min(100,v.soc));
-      return '<div class="row '+cls(v.soc,c)+((lag!==null&&lag>30)?' lag':'')+'">'+
-        '<div class="nm">'+esc(v.name)+'<small>'+esc(lagTxt)+'</small></div>'+
-        '<div class="bar"><i style="width:'+w+'%;background:'+color(v.soc,c)+'"></i></div>'+
-        '<div class="pct">'+(v.soc===null?'-':Math.round(v.soc)+'%')+'</div>'+dl+
+      return '<div class="tile '+cls(v.soc,c)+((lag!==null&&lag>30)?' lag':'')+'">'+
+        '<div class="tn">'+esc(v.name)+'</div><div class="tr">'+(v.battRank?esc(v.battRank)+'위':'')+'</div>'+
+        '<div class="tp">'+(v.soc===null?'-':Math.round(v.soc)+'%')+'</div>'+
+        '<div class="tb"><i style="width:'+w+'%;background:'+color(v.soc,c)+'"></i></div>'+
+        '<div class="ts"><span>'+esc(lagTxt)+'</span>'+dl+'</div>'+
       '</div>';
     }).join('');
   }
