@@ -32,7 +32,7 @@
   .sort button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--sub);padding:8px 0;font-size:13px;border-radius:8px;font-weight:600;cursor:pointer}
   .sort button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
   .list{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden}
-  .row{display:grid;grid-template-columns:118px 1fr 52px 50px;align-items:center;gap:8px;
+  .row{display:grid;grid-template-columns:64px 1fr 52px 50px;align-items:center;gap:8px;
        padding:10px 12px;border-bottom:1px solid var(--line)}
   .row:last-child{border-bottom:0}
   .rk{font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
@@ -46,13 +46,6 @@
   .danger .pct{color:var(--danger)} .danger{background:#fff6f6}
   .warn .pct{color:var(--warn)}
   .lag .nm small{color:var(--warn)}
-  .chg .nm small{color:#1d6fd6;font-weight:600}
-  .chg .bar i{background:repeating-linear-gradient(45deg,#2b7de9 0 8px,#5aa0f2 8px 16px)!important;background-size:22px 22px!important;animation:mv 1s linear infinite}
-  @keyframes mv{from{background-position:0 0}to{background-position:22px 0}}
-  .full .nm small{color:var(--ok);font-weight:600}
-  .q{display:inline-block;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:10.5px;font-weight:700;vertical-align:2px}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.6}
-  .plan b{font-variant-numeric:tabular-nums}.plan .lbl{color:var(--sub);font-size:12px;margin-right:6px}
   .empty{padding:28px;text-align:center;color:var(--sub);font-size:14px}
   footer{font-size:11px;color:var(--muted);text-align:center;padding:14px 0 24px}
   #gate{position:fixed;inset:0;background:var(--brand);display:flex;align-items:center;justify-content:center;z-index:10}
@@ -62,7 +55,7 @@
   #gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:15px;text-align:center}
   #gate button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
   #gate .err{color:var(--danger);font-size:12px;height:16px;margin-top:8px}
-  @media (max-width:380px){ .row{grid-template-columns:100px 1fr 46px 42px;gap:6px;padding:9px 10px} .card .v{font-size:17px} }
+  @media (max-width:380px){ .row{grid-template-columns:56px 1fr 46px 42px;gap:6px;padding:9px 10px} .card .v{font-size:17px} }
 </style>
 </head>
 <body>
@@ -83,7 +76,6 @@
 </header>
 <div class="wrap">
   <div class="stale" id="stale"></div>
-  <div class="plan" id="plan" style="display:none"></div>
   <div class="cards">
     <div class="card"><div class="v" id="cCount">-</div><div class="l">대수</div></div>
     <div class="card"><div class="v" id="cAvg">-</div><div class="l">평균 잔량</div></div>
@@ -184,39 +176,17 @@
     document.getElementById('cMin').textContent=mn?Math.round(mn.soc)+'%':'-';
     document.getElementById('cMinL').textContent=mn?'최저 '+mn.name:'최저';
 
-    // ===== 충전 상태 / 다음 충전 순서 (수집기가 latest에 chg·chgRate·chgEta·full 표시) =====
-    var L={}; (d.latest||[]).forEach(function(v){ L[v.name]=v; });
-    var QBELOW=(c.queueBelow||70), QN={}, charging=[], queue=[];
-    (d.latest||[]).forEach(function(v){
-      var lg=minsAgo(v.dataTime);
-      if(v.chg) charging.push(v);
-      else if(!v.full && v.soc!==null && v.soc<QBELOW && !(lg!==null&&lg>120)) queue.push(v);
-    });
-    queue.sort(function(a,b){return a.soc-b.soc;}); queue.forEach(function(v,i){ QN[v.name]=i+1; });
-    var pl=document.getElementById('plan');
-    if(d.latest&&d.latest.length&&(d.latest[0].chg!==undefined)){
-      pl.style.display='block';
-      pl.innerHTML='<div><span class="lbl">⚡ 충전 중 '+charging.length+'대</span>'+(charging.length?charging.map(function(v){
-          return '<b>'+esc(v.name)+'</b> '+Math.round(v.soc)+'%'+(v.chgEta!=null?' (약 '+v.chgEta+'분)':'');}).join(' · '):'없음')+'</div>'+
-        '<div><span class="lbl">다음 충전 순서</span>'+(queue.length?queue.slice(0,6).map(function(v,i){
-          return (i+1)+'. <b>'+esc(v.name)+'</b> '+Math.round(v.soc)+'%';}).join(' → ')+(queue.length>6?' …':''):QBELOW+'% 미만 대기 장비 없음')+'</div>';
-    } else pl.style.display='none';
-
     if(!items.length){ document.getElementById('list').innerHTML='<div class="empty">표시할 데이터가 없습니다</div>'; return; }
     document.getElementById('list').innerHTML=items.map(function(v){
       var lag=minsAgo(v.dataTime), lagTxt=(lag!==null&&lag>30)?'통신 '+(lag>120?Math.round(lag/60)+'시간':Math.round(lag)+'분')+' 전':(v.acc==1?'운행중':'정지');
-      var cur=L[v.name]||{}, st='';
-      if(cur.chg){ st=' chg'; lagTxt='⚡ 충전 중'+(cur.chgRate?' +'+cur.chgRate+'%/h':'')+(cur.chgEta!=null?' · '+cur.chgEta+'분 후 완료':'')+(TAB==='snap'?' (지금 '+Math.round(cur.soc)+'%)':''); }
-      else if(cur.full){ st=' full'; lagTxt='✔ 완충'; }
-      var qb=QN[v.name]?'<span class="q">충전 '+QN[v.name]+'</span>':'';
       var dl='';
       if(TAB==='snap'&&prevMap[v.name]!==undefined&&v.soc!==null&&prevMap[v.name]!==null){
         var diff=Math.round(v.soc-prevMap[v.name]);
         dl=diff<0?'<span class="dl down">▼'+(-diff)+'</span>':diff>0?'<span class="dl up">▲'+diff+'</span>':'<span class="dl">–</span>';
       } else dl='<span class="dl"></span>';
       var w=v.soc===null?0:Math.max(2,Math.min(100,v.soc));
-      return '<div class="row '+cls(v.soc,c)+((lag!==null&&lag>30&&!st)?' lag':'')+st+'">'+
-        '<div class="nm">'+esc(v.name)+qb+'<small>'+esc(lagTxt)+'</small></div>'+
+      return '<div class="row '+cls(v.soc,c)+((lag!==null&&lag>30)?' lag':'')+'">'+
+        '<div class="nm">'+esc(v.name)+'<small>'+esc(lagTxt)+'</small></div>'+
         '<div class="bar"><i style="width:'+w+'%;background:'+color(v.soc,c)+'"></i></div>'+
         '<div class="pct">'+(v.soc===null?'-':Math.round(v.soc)+'%')+'</div>'+dl+
       '</div>';
