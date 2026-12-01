@@ -46,6 +46,19 @@
   .danger .pct{color:var(--danger)} .danger{background:#fff6f6}
   .warn .pct{color:var(--warn)}
   .lag .nm small{color:var(--warn)}
+  /* 충전기 현황 (LS-Link 실시간) */
+  .cp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .cp h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline}
+  .cp h3 small{font-weight:400;font-size:11px;color:var(--muted)}
+  .cp .sum{font-size:12.5px;color:var(--sub);margin-bottom:8px}.cp .sum b{color:var(--ink)}
+  .cpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .cpc{border:1px solid var(--line);border-radius:9px;padding:6px 7px;font-size:12px;min-height:50px}
+  .cpc .n{font-size:10.5px;color:var(--muted)}.cpc .v{font-weight:700;font-size:13px}.cpc .s{font-size:11px}
+  .cpc.on{border-color:#2b7de9;background:#eef5ff}.cpc.on .s{color:#1d6fd6;font-weight:600}
+  .cpc.done{border-color:#9fd8b5;background:#f1fbf4}.cpc.done .s{color:var(--ok);font-weight:600}
+  .cpc.idle .v{color:var(--muted);font-weight:400}
+  .cpw{background:#fff3cd;color:#7a5200;border:1px solid #f1d48a;border-radius:8px;padding:7px 9px;font-size:12px;margin-bottom:8px}
+  @media (max-width:520px){.cpg{grid-template-columns:repeat(3,1fr)}}
   .empty{padding:28px;text-align:center;color:var(--sub);font-size:14px}
   footer{font-size:11px;color:var(--muted);text-align:center;padding:14px 0 24px}
   #gate{position:fixed;inset:0;background:var(--brand);display:flex;align-items:center;justify-content:center;z-index:10}
@@ -82,6 +95,7 @@
     <div class="card" id="cLowCard"><div class="v" id="cLow">-</div><div class="l" id="cLowL">충전 필요</div></div>
     <div class="card"><div class="v" id="cMin">-</div><div class="l" id="cMinL">최저</div></div>
   </div>
+  <div class="cp" id="cp" style="display:none"></div>
   <div class="tabs">
     <button id="tSnap" class="on" onclick="setTab('snap')">2시간 순위</button>
     <button id="tLive" onclick="setTab('live')">실시간 (10분)</button>
@@ -116,8 +130,9 @@
   function openApp(){
     document.getElementById('gate').style.display='none';
     document.getElementById('app').style.display='block';
-    load();
+    load(); loadLive();
     setInterval(load, 5*60*1000);
+    setInterval(loadLive, 60*1000);
     setInterval(render, 60*1000);
   }
 
@@ -136,6 +151,33 @@
     else if(SORT==='socDesc') a.sort(function(x,y){ return (y.soc===null?-1:y.soc)-(x.soc===null?-1:x.soc); });
     else a=byLow;
     return a;
+  }
+
+  // ===== 충전기 현황 (ELVIS 충전기 상태 → 데스크톱 중계기 → live.json) =====
+  var LIVE=null;
+  function loadLive(){ fetch('live.json?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(d){ LIVE=d; renderLive(); }).catch(function(){}); }
+  function hm(t){ if(!t) return ''; var m=String(t).match(/(\d{2}):(\d{2})/); return m?m[1]+':'+m[2]:''; }
+  function renderLive(){
+    var el=document.getElementById('cp');
+    if(!LIVE){ el.style.display='none'; return; }
+    el.style.display='block';
+    var ago=minsAgo(LIVE.pushedAt), warn='';
+    if(LIVE.loggedOut) warn='⚠ 데스크톱 크롬의 ELVIS 로그인이 풀렸습니다. 다시 로그인하면 이어서 표시됩니다.';
+    else if(ago!==null&&ago>45) warn='⚠ 충전기 정보가 '+Math.round(ago)+'분째 갱신되지 않았습니다. 데스크톱 크롬의 ELVIS 탭을 확인하세요.';
+    var on=0, done=0, idle=0;
+    var tiles=(LIVE.chargers||[]).map(function(c){
+      var vs=c.vehs||[], v=vs[0], cls='idle', txt='비어 있음', who='—';
+      if(v){ who=v.veh; var s=String(v.stNm||'');
+        if(s.indexOf('충전중')>=0){ cls='on'; on++; txt='충전중 '+(v.soc!=null?Math.round(v.soc)+'%':'')+(v.start?' · '+hm(v.start)+'~':''); }
+        else if(s.indexOf('완료')>=0){ cls='done'; done++; txt='완료 '+(v.soc!=null?Math.round(v.soc)+'%':'')+' · 분리 대기'; }
+        else { cls='idle'; idle++; txt=s||'대기'; }
+        if(vs.length>1) who+=' 외 '+(vs.length-1);
+      } else idle++;
+      return '<div class="cpc '+cls+'"><div class="n">'+esc(c.ch)+'</div><div class="v">'+esc(who)+'</div><div class="s">'+esc(txt)+'</div></div>';
+    }).join('');
+    el.innerHTML='<h3>🔌 충전기 현황<small>LS-Link · '+esc(hm(LIVE.pushedAt)||'-')+' 기준</small></h3>'+
+      (warn?'<div class="cpw">'+warn+'</div>':'')+
+      (LIVE.loggedOut?'':'<div class="sum">충전중 <b>'+on+'</b> · 완료(분리 대기) <b>'+done+'</b> · 빈 충전기 <b>'+idle+'</b> / '+(LIVE.chargers||[]).length+'</div><div class="cpg">'+tiles+'</div>');
   }
 
   function load(){
