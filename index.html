@@ -183,8 +183,10 @@
     var el=document.getElementById('cp');
     if(!LIVE){ el.innerHTML='<div class="empty">아직 충전기 정보가 없습니다</div>'; return; }
     var ago=minsAgo(LIVE.pushedAt), warn='';
-    if(LIVE.loggedOut) warn='⚠ 데스크톱 크롬의 ELVIS 로그인이 풀렸습니다. 다시 로그인하면 이어서 표시됩니다.';
-    else if(ago!==null&&ago>45) warn='⚠ 충전기 정보가 '+Math.round(ago)+'분째 갱신되지 않았습니다. 데스크톱 크롬의 ELVIS 탭을 확인하세요.';
+    var fAgo=LIVE.fetchedAt?(Date.now()-new Date(LIVE.fetchedAt).getTime())/60000:null;
+    if(LIVE.feedDown||(LIVE.fetchedAt&&fAgo>6&&false)) warn='⚠ 데스크톱 크롬의 ELVIS 연결이 끊겼습니다'+(LIVE.lastRx?' (마지막 '+hm(LIVE.lastRx)+')':'')+'. 크롬이 켜져 있는지 확인하세요 — 자동으로 다시 열기를 시도합니다.';
+    else if(LIVE.loggedOut) warn='⚠ 데스크톱 크롬의 ELVIS 로그인이 풀렸습니다. 고정된 ELVIS 탭에서 다시 로그인하면 이어서 표시됩니다.';
+    if(!warn&&ago!==null&&ago>45) warn='⚠ 충전기 정보가 '+Math.round(ago)+'분째 갱신되지 않았습니다. 데스크톱 크롬의 ELVIS 탭을 확인하세요.';
     var on=0, done=0, idle=0;
     var HIDE={CP09:1,CP10:1,CP11:1,CP12:1};   // YT 외 장비(TH·RS·포터)용 충전기는 숨김
     var shown=(LIVE.chargers||[]).filter(function(c){ return !HIDE[c.ch]; });
