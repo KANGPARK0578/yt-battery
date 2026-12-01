@@ -1,12 +1,12 @@
 {
- "lastCollectedAt": "2026-12-01T09:50:08+09:00",
- "lastCollectedText": "2026-12-01 09:50",
+ "lastCollectedAt": "2026-12-01T10:00:08+09:00",
+ "lastCollectedText": "2026-12-01 10:00",
  "latest": [
   {
    "name": "YT621",
-   "soc": 44.0,
+   "soc": 42.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:39",
+   "dataTime": "2026-12-01 09:59:39",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -39,7 +39,18 @@
    "name": "YT611",
    "soc": 69.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:48:32",
+   "dataTime": "2026-12-01 10:00:02",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
+  },
+  {
+   "name": "YT620",
+   "soc": 73.0,
+   "acc": 1,
+   "dataTime": "2026-12-01 10:00:00",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -50,18 +61,7 @@
    "name": "YT619",
    "soc": 73.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:53",
-   "chg": false,
-   "chgRate": null,
-   "chgEta": null,
-   "chgSince": null,
-   "full": false
-  },
-  {
-   "name": "YT620",
-   "soc": 75.0,
-   "acc": 1,
-   "dataTime": "2026-12-01 09:50:00",
+   "dataTime": "2026-12-01 09:59:53",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -70,9 +70,9 @@
   },
   {
    "name": "YT628",
-   "soc": 76.0,
+   "soc": 74.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:35",
+   "dataTime": "2026-12-01 09:59:35",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -88,17 +88,6 @@
    "chgRate": null,
    "chgEta": null,
    "chgSince": null,
-   "full": false
-  },
-  {
-   "name": "YT625",
-   "soc": 78.0,
-   "acc": 0,
-   "dataTime": "2026-12-01 09:49:59",
-   "chg": true,
-   "chgRate": 60,
-   "chgEta": 22,
-   "chgSince": "09:40",
    "full": false
   },
   {
@@ -124,10 +113,10 @@
    "full": false
   },
   {
-   "name": "YT622",
+   "name": "YT618",
    "soc": 82.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:38",
+   "dataTime": "2026-12-01 09:59:38",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -135,10 +124,10 @@
    "full": false
   },
   {
-   "name": "YT618",
-   "soc": 84.0,
+   "name": "YT622",
+   "soc": 82.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:59",
+   "dataTime": "2026-12-01 09:59:38",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -171,7 +160,18 @@
    "name": "YT616",
    "soc": 86.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:55",
+   "dataTime": "2026-12-01 09:59:56",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
+  },
+  {
+   "name": "YT613",
+   "soc": 88.0,
+   "acc": 1,
+   "dataTime": "2026-12-01 10:00:03",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -182,7 +182,7 @@
    "name": "YT612",
    "soc": 88.0,
    "acc": 0,
-   "dataTime": "2026-12-01 09:50:01",
+   "dataTime": "2026-12-01 09:56:27",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -190,14 +190,14 @@
    "full": false
   },
   {
-   "name": "YT613",
+   "name": "YT625",
    "soc": 89.0,
-   "acc": 1,
-   "dataTime": "2026-12-01 09:50:00",
-   "chg": false,
-   "chgRate": null,
-   "chgEta": null,
-   "chgSince": null,
+   "acc": 0,
+   "dataTime": "2026-12-01 09:59:59",
+   "chg": true,
+   "chgRate": 63,
+   "chgEta": 10,
+   "chgSince": "09:40",
    "full": false
   },
   {
@@ -223,6 +223,17 @@
    "full": false
   },
   {
+   "name": "YT624",
+   "soc": 93.0,
+   "acc": 1,
+   "dataTime": "2026-12-01 09:57:07",
+   "chg": false,
+   "chgRate": null,
+   "chgEta": null,
+   "chgSince": null,
+   "full": false
+  },
+  {
    "name": "YT632",
    "soc": 93.0,
    "acc": 0,
@@ -234,21 +245,10 @@
    "full": false
   },
   {
-   "name": "YT624",
-   "soc": 94.0,
-   "acc": 1,
-   "dataTime": "2026-12-01 09:49:37",
-   "chg": false,
-   "chgRate": null,
-   "chgEta": null,
-   "chgSince": null,
-   "full": false
-  },
-  {
    "name": "YT631",
    "soc": 98.0,
    "acc": 1,
-   "dataTime": "2026-12-01 09:49:42",
+   "dataTime": "2026-12-01 09:59:43",
    "chg": false,
    "chgRate": null,
    "chgEta": null,
@@ -257,6 +257,172 @@
   }
  ],
  "snapshot": {
+  "at": "2026-12-01 10:00",
+  "items": [
+   {
+    "rank": 1,
+    "name": "YT621",
+    "soc": 42.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:39"
+   },
+   {
+    "rank": 2,
+    "name": "YT615",
+    "soc": 51.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:47:44"
+   },
+   {
+    "rank": 3,
+    "name": "YT630",
+    "soc": 61.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:43:40"
+   },
+   {
+    "rank": 4,
+    "name": "YT611",
+    "soc": 69.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 10:00:02"
+   },
+   {
+    "rank": 5,
+    "name": "YT620",
+    "soc": 73.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 10:00:00"
+   },
+   {
+    "rank": 6,
+    "name": "YT619",
+    "soc": 73.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:53"
+   },
+   {
+    "rank": 7,
+    "name": "YT628",
+    "soc": 74.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:35"
+   },
+   {
+    "rank": 8,
+    "name": "YT626",
+    "soc": 77.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:48:06"
+   },
+   {
+    "rank": 9,
+    "name": "YT623",
+    "soc": 79.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 08:42:52"
+   },
+   {
+    "rank": 10,
+    "name": "YT627",
+    "soc": 81.0,
+    "acc": 0,
+    "dataTime": "2026-11-30 12:27:22"
+   },
+   {
+    "rank": 11,
+    "name": "YT618",
+    "soc": 82.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:38"
+   },
+   {
+    "rank": 12,
+    "name": "YT622",
+    "soc": 82.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:38"
+   },
+   {
+    "rank": 13,
+    "name": "YT614",
+    "soc": 84.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:47:38"
+   },
+   {
+    "rank": 14,
+    "name": "YT617",
+    "soc": 85.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:48:00"
+   },
+   {
+    "rank": 15,
+    "name": "YT616",
+    "soc": 86.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:56"
+   },
+   {
+    "rank": 16,
+    "name": "YT613",
+    "soc": 88.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 10:00:03"
+   },
+   {
+    "rank": 17,
+    "name": "YT612",
+    "soc": 88.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:56:27"
+   },
+   {
+    "rank": 18,
+    "name": "YT625",
+    "soc": 89.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:59:59"
+   },
+   {
+    "rank": 19,
+    "name": "YT629",
+    "soc": 89.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:46:10"
+   },
+   {
+    "rank": 20,
+    "name": "YT699",
+    "soc": 92.0,
+    "acc": null,
+    "dataTime": "2026-12-01 09:49:42"
+   },
+   {
+    "rank": 21,
+    "name": "YT624",
+    "soc": 93.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:57:07"
+   },
+   {
+    "rank": 22,
+    "name": "YT632",
+    "soc": 93.0,
+    "acc": 0,
+    "dataTime": "2026-12-01 09:46:52"
+   },
+   {
+    "rank": 23,
+    "name": "YT631",
+    "soc": 98.0,
+    "acc": 1,
+    "dataTime": "2026-12-01 09:59:43"
+   }
+  ]
+ },
+ "previous": {
   "at": "2026-12-01 08:00",
   "items": [
    {
@@ -419,172 +585,6 @@
     "soc": 99.0,
     "acc": 1,
     "dataTime": "2026-12-01 07:59:34"
-   }
-  ]
- },
- "previous": {
-  "at": "2026-12-01 06:00",
-  "items": [
-   {
-    "rank": 1,
-    "name": "YT632",
-    "soc": 46.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:41"
-   },
-   {
-    "rank": 2,
-    "name": "YT621",
-    "soc": 60.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:41"
-   },
-   {
-    "rank": 3,
-    "name": "YT617",
-    "soc": 64.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 06:00:01"
-   },
-   {
-    "rank": 4,
-    "name": "YT615",
-    "soc": 66.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:51"
-   },
-   {
-    "rank": 5,
-    "name": "YT624",
-    "soc": 67.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:45"
-   },
-   {
-    "rank": 6,
-    "name": "YT631",
-    "soc": 69.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:48:02"
-   },
-   {
-    "rank": 7,
-    "name": "YT699",
-    "soc": 72.8,
-    "acc": null,
-    "dataTime": "2026-11-30 21:47:45"
-   },
-   {
-    "rank": 8,
-    "name": "YT630",
-    "soc": 75.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:47"
-   },
-   {
-    "rank": 9,
-    "name": "YT611",
-    "soc": 79.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:49:33"
-   },
-   {
-    "rank": 10,
-    "name": "YT620",
-    "soc": 81.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:48"
-   },
-   {
-    "rank": 11,
-    "name": "YT627",
-    "soc": 81.0,
-    "acc": 0,
-    "dataTime": "2026-11-30 12:27:22"
-   },
-   {
-    "rank": 12,
-    "name": "YT625",
-    "soc": 82.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:56"
-   },
-   {
-    "rank": 13,
-    "name": "YT622",
-    "soc": 85.0,
-    "acc": 0,
-    "dataTime": "2026-11-30 19:37:03"
-   },
-   {
-    "rank": 14,
-    "name": "YT623",
-    "soc": 86.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:47:38"
-   },
-   {
-    "rank": 15,
-    "name": "YT619",
-    "soc": 86.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:45:13"
-   },
-   {
-    "rank": 16,
-    "name": "YT626",
-    "soc": 88.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:37"
-   },
-   {
-    "rank": 17,
-    "name": "YT628",
-    "soc": 89.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:45:41"
-   },
-   {
-    "rank": 18,
-    "name": "YT618",
-    "soc": 90.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:55"
-   },
-   {
-    "rank": 19,
-    "name": "YT614",
-    "soc": 92.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:44"
-   },
-   {
-    "rank": 20,
-    "name": "YT629",
-    "soc": 93.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:59:58"
-   },
-   {
-    "rank": 21,
-    "name": "YT612",
-    "soc": 94.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 06:00:01"
-   },
-   {
-    "rank": 22,
-    "name": "YT616",
-    "soc": 94.0,
-    "acc": 1,
-    "dataTime": "2026-12-01 05:59:44"
-   },
-   {
-    "rank": 23,
-    "name": "YT613",
-    "soc": 96.0,
-    "acc": 0,
-    "dataTime": "2026-12-01 05:59:35"
    }
   ]
  },
