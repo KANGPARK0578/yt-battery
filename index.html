@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기 YT 배터리 현황</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#16202c; --sub:#5f6b7a; --line:#e4e8ee;
+    --ok:#1f9d55; --warn:#e08a00; --danger:#d63a3a; --muted:#9aa4b1; --brand:#0b57b7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+       background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  header{background:var(--brand);color:#fff;padding:14px 16px 12px}
+  header h1{margin:0;font-size:18px;font-weight:700}
+  header .meta{margin-top:4px;font-size:12px;opacity:.85}
+  .wrap{max-width:920px;margin:0 auto;padding:12px}
+  .stale{background:#fff3cd;color:#7a5200;border:1px solid #f1d48a;border-radius:10px;
+         padding:10px 12px;font-size:13px;margin-bottom:10px;display:none}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+  .card{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;border:1px solid var(--line)}
+  .card .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+  .card .l{font-size:11px;color:var(--sub);margin-top:2px}
+  .card.alert .v{color:var(--danger)}
+  .tabs{display:flex;background:#e6eaf0;border-radius:10px;padding:3px;margin-bottom:10px}
+  .tabs button{flex:1;border:0;background:transparent;padding:9px 0;font-size:14px;border-radius:8px;
+               color:var(--sub);font-weight:600;cursor:pointer}
+  .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .sec-title{font-size:12px;color:var(--sub);margin:4px 2px 8px}
+  .sort{display:flex;gap:6px;margin:2px 0 10px}
+  .sort button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--sub);padding:8px 0;font-size:13px;border-radius:8px;font-weight:600;cursor:pointer}
+  .sort button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .list{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+  .row{display:grid;grid-template-columns:64px 1fr 52px 50px;align-items:center;gap:8px;
+       padding:10px 12px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .rk{font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+  .nm{font-weight:700;font-size:15px}
+  .nm small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);margin-top:1px}
+  .bar{height:10px;background:#edf0f4;border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px}
+  .pct{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+  .dl{font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .dl.down{color:var(--danger)} .dl.up{color:var(--ok)}
+  .danger .pct{color:var(--danger)} .danger{background:#fff6f6}
+  .warn .pct{color:var(--warn)}
+  .lag .nm small{color:var(--warn)}
+  .mtabs{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  .mtabs .mt{flex:1;border:1px solid var(--line);background:var(--card);padding:11px 0;font-size:15px;font-weight:700;border-radius:10px;color:var(--sub);cursor:pointer}
+  .mtabs .mt.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .mtabs .rf{flex:none;border:1px solid var(--line);background:var(--card);padding:11px 12px;font-size:13px;border-radius:10px;cursor:pointer;color:var(--ink);font-weight:600}
+  .mtabs .rf:disabled{opacity:.5}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px;position:relative}
+  .tile .tn{font-weight:800;font-size:17px;letter-spacing:-.2px;display:inline-block;padding:0 4px;margin-left:-4px;border-radius:5px}.tile .tr{position:absolute;top:7px;right:8px;font-size:10.5px;color:var(--muted)}
+  .tile .tp{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+  .tile .tb{height:6px;background:#edf0f4;border-radius:4px;overflow:hidden}.tile .tb i{display:block;height:100%}
+  .tile .ts{font-size:10.5px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:4px}
+  .tile.warn{border:2px solid var(--warn);padding:7px 8px;background:#fffaf0}.tile.warn .tp{color:var(--warn)}.tile.warn .tn{background:var(--warn);color:#fff}
+  .tile.danger{border:2px solid var(--danger);padding:7px 8px;background:#fff6f6}.tile.danger .tp{color:var(--danger)}.tile.danger .tn{background:var(--danger);color:#fff}
+  .tile.lag .ts span:first-child{color:var(--warn)}
+  @media (max-width:520px){.grid{grid-template-columns:repeat(4,1fr);gap:5px}.tile{padding:6px 6px}.tile.warn,.tile.danger{padding:5px 5px}.tile .tn{font-size:14.5px}.tile .tp{font-size:14px}.tile .tr{display:none}.tile .ts{font-size:9.5px}.mtabs .mt{font-size:13.5px}}
+  /* 충전기 현황 (LS-Link 실시간) */
+  .cp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .cp h3{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline}
+  .cp h3 small{font-weight:400;font-size:11px;color:var(--muted)}
+  .cp .sum{font-size:12.5px;color:var(--sub);margin-bottom:8px}.cp .sum b{color:var(--ink)}
+  .cpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .cpc{border:1px solid var(--line);border-radius:9px;padding:6px 7px;font-size:12px;min-height:50px}
+  .cpc .n{font-size:10.5px;color:var(--muted)}.cpc .v{font-weight:700;font-size:13px}.cpc .s{font-size:11px}
+  .cpc.on{border-color:#2b7de9;background:#eef5ff}.cpc.on .s{color:#1d6fd6;font-weight:600}
+  .cpc.done{border-color:#9fd8b5;background:#f1fbf4;border-style:dashed}.cpc.done .v{color:var(--sub);font-weight:600;font-size:12px}
+  .cpc.free{background:var(--card)}.cpc.free .v{color:var(--muted);font-weight:600;font-size:12px}.cpc.free .s{color:var(--sub)}.cpc.done .s{color:var(--ok);font-weight:600}
+  .cpc.idle .v{color:var(--muted);font-weight:400}
+  .cpw{background:#fff3cd;color:#7a5200;border:1px solid #f1d48a;border-radius:8px;padding:7px 9px;font-size:12px;margin-bottom:8px}
+  @media (max-width:520px){.cpg{grid-template-columns:repeat(3,1fr)}}
+  .empty{padding:28px;text-align:center;color:var(--sub);font-size:14px}
+  footer{font-size:11px;color:var(--muted);text-align:center;padding:14px 0 24px}
+  #gate{position:fixed;inset:0;background:var(--brand);display:flex;align-items:center;justify-content:center;z-index:10}
+  #gate .box{background:#fff;border-radius:14px;padding:26px 22px;width:280px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  #gate h2{margin:0 0 4px;font-size:17px}
+  #gate p{margin:0 0 16px;font-size:12px;color:var(--sub)}
+  #gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:15px;text-align:center}
+  #gate button{width:100%;margin-top:10px;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  #gate .err{color:var(--danger);font-size:12px;height:16px;margin-top:8px}
+  @media (max-width:380px){ .row{grid-template-columns:56px 1fr 46px 42px;gap:6px;padding:9px 10px} .card .v{font-size:17px} }
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <h2>전기 YT 배터리 현황</h2>
+    <p>암호를 입력하세요</p>
+    <input id="pw" type="password" autocomplete="off" inputmode="text">
+    <button id="go">확인</button>
+    <div class="err" id="gerr"></div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <h1>전기 YT 배터리 현황</h1>
+  <div class="meta" id="meta">불러오는 중…</div>
+</header>
+<div class="wrap">
+  <div class="mtabs">
+    <button class="mt on" id="mBat" onclick="setMain('bat')">🔋 배터리 잔량</button>
+    <button class="mt" id="mChg" onclick="setMain('chg')">🔌 충전기 현황</button>
+    <button class="rf" id="rf" onclick="refreshNow()">↻ 지금 불러오기</button>
+  </div>
+  <div class="sec-title" id="rfmsg" style="display:none"></div>
+  <div id="paneChg" style="display:none"><div class="cp" id="cp"><div class="empty">충전기 정보를 불러오는 중…</div></div></div>
+  <div id="paneBat">
+  <div class="stale" id="stale"></div>
+  <div class="cards">
+    <div class="card"><div class="v" id="cCount">-</div><div class="l">대수</div></div>
+    <div class="card"><div class="v" id="cAvg">-</div><div class="l">평균 잔량</div></div>
+    <div class="card" id="cLowCard"><div class="v" id="cLow">-</div><div class="l" id="cLowL">충전 필요</div></div>
+    <div class="card"><div class="v" id="cMin">-</div><div class="l" id="cMinL">최저</div></div>
+  </div>
+  <div class="tabs">
+    <button id="tSnap" class="on" onclick="setTab('snap')">2시간 순위</button>
+    <button id="tLive" onclick="setTab('live')">실시간 (10분)</button>
+  </div>
+  <div class="sort">
+    <button id="sLow" class="on" onclick="setSort('socAsc')">잔량 낮은순</button>
+    <button id="sHigh" onclick="setSort('socDesc')">잔량 높은순</button>
+    <button id="sName" onclick="setSort('name')">장비명순</button>
+  </div>
+  <div class="sec-title" id="secTitle"></div>
+  <div class="grid" id="list"></div>
+  </div>
+  <footer id="foot">5분마다 자동 새로고침 · '지금 불러오기'로 바로 갱신</footer>
+</div>
+</div>
+
+<script>
+  // ===== 암호 (2026-12-16) =====
+  // GitHub에는 암호화된 자료(AES-256-GCM, PBKDF2-SHA256)만 올라간다. 입력한 암호로 이 브라우저 안에서만 풀며, 암호는 어디로도 보내지 않는다.
+  // 암호를 바꾸려면 데스크톱 collector\config.ini 의 [github] data_password 를 고치고 수집기·중계기 창을 다시 시작.
+  var ALLOW_PLAIN = false;  // 2026-12-16 전환 완료. 암호화되지 않은 자료는 표시하지 않음
+  var PW = null, KEYS = {};
+  var DATA = null, TAB = 'snap', SORT = 'socAsc';
+
+  function b64u8(s){ var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  function keyFor(env){
+    var id = env.salt+'|'+env.iter;
+    if (!KEYS[id]) KEYS[id] = crypto.subtle.importKey('raw', new TextEncoder().encode(PW), 'PBKDF2', false, ['deriveKey'])
+      .then(function(base){ return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64u8(env.salt), iterations:env.iter, hash:'SHA-256'},
+                                                          base, {name:'AES-GCM', length:256}, false, ['decrypt']); });
+    return KEYS[id];
+  }
+  // 받은 자료 → 원래 자료. 암호가 틀리면 'BADPW' 오류
+  function unwrap(d){
+    if (!d) return Promise.resolve(null);
+    if (!d.ct){ if (ALLOW_PLAIN) return Promise.resolve(d); return Promise.reject('PLAIN'); }
+    if (!PW) return Promise.reject('BADPW');
+    return keyFor(d).then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM', iv:b64u8(d.iv)}, k, b64u8(d.ct)); })
+      .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); }, function(){ throw 'BADPW'; });
+  }
+  function lockScreen(msg){
+    PW = null; KEYS = {}; try{ sessionStorage.removeItem('yt_pw'); }catch(e){}
+    document.getElementById('app').style.display='none';
+    document.getElementById('gate').style.display='';
+    document.getElementById('gerr').textContent = msg || '';
+  }
+
+  var saved = null;
+  try { saved = sessionStorage.getItem('yt_pw'); sessionStorage.removeItem('yt_ok'); } catch(e){}
+  if (saved) checkPass(saved, true);
+
+  document.getElementById('go').onclick = tryPass;
+  document.getElementById('pw').addEventListener('keydown', function(e){ if(e.key==='Enter') tryPass(); });
+  function tryPass(){ var v=document.getElementById('pw').value; if(v) checkPass(v, false); }
+  // 암호 확인 = 실제 자료(data.json)가 그 암호로 풀리는지
+  function checkPass(v, silent){
+    var btn=document.getElementById('go'); btn.disabled=true; document.getElementById('gerr').textContent = silent?'':'확인 중…';
+    if (!window.crypto || !crypto.subtle){ btn.disabled=false; document.getElementById('gerr').textContent='이 브라우저는 암호 풀기를 지원하지 않습니다'; return; }
+    PW = v; KEYS = {};
+    getRaw('data.json', true).then(unwrap).then(function(d){
+      btn.disabled=false;
+      if (!d) { document.getElementById('gerr').textContent='자료를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요'; PW=null; return; }
+      try{ sessionStorage.setItem('yt_pw', v); }catch(e){}
+      DATA = d; document.getElementById('pw').value=''; openApp();
+    }).catch(function(e){
+      btn.disabled=false; PW=null;
+      document.getElementById('gerr').textContent = silent ? '' : (e==='BADPW' ? '암호가 맞지 않습니다' : '자료를 확인하지 못했습니다');
+    });
+  }
+  var OPENED = false;
+  function openApp(){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('app').style.display='block';
+    if (OPENED){ load(); loadLive(); return; }
+    OPENED = true;
+    render(); load(); loadLive();
+    setInterval(load, 5*60*1000);
+    setInterval(loadLive, 60*1000);
+    setInterval(render, 60*1000);
+  }
+
+  function color(s,c){ if(s===null) return 'var(--muted)'; return s<c.danger?'var(--danger)':s<c.warn?'var(--warn)':'var(--ok)'; }
+  function cls(s,c){ if(s===null) return ''; return s<c.danger?'danger':s<c.warn?'warn':''; }
+  function esc(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];}); }
+  function minsAgo(t){ if(!t) return null; var d=new Date(String(t).replace(' ','T')+(String(t).length<=16?':00':'')+'+09:00'); return (Date.now()-d.getTime())/60000; }
+  function setTab(t){ TAB=t; document.getElementById('tSnap').className=t==='snap'?'on':''; document.getElementById('tLive').className=t==='live'?'on':''; render(); }
+  function setSort(s){ SORT=s; document.getElementById('sLow').className=s==='socAsc'?'on':''; document.getElementById('sHigh').className=s==='socDesc'?'on':''; document.getElementById('sName').className=s==='name'?'on':''; render(); }
+  function applySort(arr){
+    var a=arr.slice();
+    // 배터리 순위(잔량 낮은 순)를 먼저 매겨 왼쪽 번호로 사용
+    var byLow=a.slice().sort(function(x,y){ return (x.soc===null?999:x.soc)-(y.soc===null?999:y.soc); });
+    byLow.forEach(function(v,i){ v.battRank=i+1; });
+    if(SORT==='name') a.sort(function(x,y){ return String(x.name).localeCompare(String(y.name)); });
+    else if(SORT==='socDesc') a.sort(function(x,y){ return (y.soc===null?-1:y.soc)-(x.soc===null?-1:x.soc); });
+    else a=byLow;
+    return a;
+  }
+
+  // ===== 충전기 현황 (ELVIS 충전기 상태 → 데스크톱 중계기 → live.json) =====
+  var LIVE=null;
+  // 데이터는 GitHub 'data' 브랜치에서 바로 읽음 (화면 반영 지연 없음). 평소: raw(최대 몇 분 캐시) / '지금 불러오기': GitHub API(가장 최신)
+  var RAW='https://raw.githubusercontent.com/KANGPARK0578/yt-battery/data/', API='https://api.github.com/repos/KANGPARK0578/yt-battery/contents/';
+  // 받은 그대로(암호화된 상태) 가져오기. 평소 raw(몇 분 캐시) / '지금 불러오기'·암호 확인: GitHub API(가장 최신) → 실패 시 raw
+  function getRaw(name, fresh){
+    var first = fresh ? fetch(API+name+'?ref=data&t='+Date.now(), {headers:{'Accept':'application/vnd.github.raw'}, cache:'no-store'})
+                      : fetch(RAW+name+'?t='+Date.now(), {cache:'no-store'});
+    return first.then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .catch(function(){ return fetch(RAW+name+'?t='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }); })
+      .catch(function(){ return null; });
+  }
+  // 가져와서 암호로 풀기. 암호가 맞지 않으면(암호가 바뀐 경우) 암호 화면으로
+  function getJson(name, fresh){
+    var had = !!PW;
+    return getRaw(name, fresh).then(unwrap).catch(function(e){
+      if (e==='BADPW' && had) lockScreen('암호가 바뀌었습니다. 새 암호를 입력하세요');
+      return null; });
+  }
+  function loadLive(fresh){ return getJson('live.json', fresh).then(function(d){ if(d){ LIVE=d; renderLive(); } }); }
+  function hm(t){ if(!t) return ''; var m=String(t).match(/(\d{2}):(\d{2})/); return m?m[1]+':'+m[2]:''; }
+  function renderLive(){
+    var el=document.getElementById('cp');
+    if(!LIVE){ el.innerHTML='<div class="empty">아직 충전기 정보가 없습니다</div>'; return; }
+    var ago=minsAgo(LIVE.pushedAt), warn='';
+    var fAgo=LIVE.fetchedAt?(Date.now()-new Date(LIVE.fetchedAt).getTime())/60000:null;
+    if(LIVE.feedDown||(LIVE.fetchedAt&&fAgo>6&&false)) warn='⚠ 데스크톱 크롬의 ELVIS 연결이 끊겼습니다'+(LIVE.lastRx?' (마지막 '+hm(LIVE.lastRx)+')':'')+'. 크롬이 켜져 있는지 확인하세요 — 자동으로 다시 열기를 시도합니다.';
+    else if(LIVE.loggedOut) warn='⚠ 데스크톱 크롬의 ELVIS 로그인이 풀렸습니다. 고정된 ELVIS 탭에서 다시 로그인하면 이어서 표시됩니다.';
+    if(!warn&&ago!==null&&ago>45) warn='⚠ 충전기 정보가 '+Math.round(ago)+'분째 갱신되지 않았습니다. 데스크톱 크롬의 ELVIS 탭을 확인하세요.';
+    var on=0, done=0, idle=0;
+    var ACC={}; ((DATA&&DATA.latest)||[]).forEach(function(v){ ACC[v.name]=v; });   // Xrea 시동·위치로 분리 여부 보조 판단
+    // 충전소 위치: 2026-11-26~28 충전 중이던 차량 GPS 497건의 중심 (95%가 반경 19m 안). 50m 넘게 떨어져 있으면 분리된 것으로 봄
+    var STN={lat:35.081311,lng:128.784962}, AWAY_M=50;
+    function away(v,p){ p=p||STN; if(!v||v.lat==null||v.lng==null) return null; var dy=(v.lat-p.lat)*111320, dx=(v.lng-p.lng)*111320*Math.cos(p.lat*Math.PI/180); return Math.round(Math.sqrt(dx*dx+dy*dy)); }
+    function mtxt(m){ return m>=1000?(m/1000).toFixed(1)+'km':m+'m'; }
+    var HIDE={CP09:1,CP10:1,CP11:1,CP12:1};   // YT 외 장비(TH·RS·포터)용 충전기는 숨김
+    var shown=(LIVE.chargers||[]).filter(function(c){ return !HIDE[c.ch]; });
+    var tiles=shown.map(function(c){
+      var vs=c.vehs||[], v=vs[0], cls='idle', txt='비어 있음', who='—';
+      if(v){ who=v.veh; var s=String(v.stNm||'');
+        if(s.indexOf('충전중')>=0){ cls='on'; on++; txt='충전중 '+(v.soc!=null?Math.round(v.soc)+'%':'')+(v.start?' · '+hm(v.start)+'~':''); }
+        else if(s.indexOf('완료')>=0){ done++; var xv=ACC[v.veh];
+          // ELVIS는 차량을 뽑아도 '충전완료' 상태와 마지막 차량번호를 그대로 둠 → 연결 여부를 알 수 없음
+          // 판단 순서: ① 시동 ON ② 잔량이 줄었음(써서 줄어듦) ③ 그 충전기 위치에서 20m 이상 ④ 충전소에서 50m 이상 → 분리됨
+          var fresh=xv&&minsAgo(xv.dataTime)!==null&&minsAgo(xv.dataTime)<30;
+          var dm=away(xv), dc=c.pos&&c.pos.n>=5?away(xv,c.pos):null;
+          if(fresh&&xv.acc==1){ cls='free'; txt='분리됨 · 운행 중'; }
+          else if(fresh&&xv.soc!=null&&v.soc!=null&&xv.soc<=v.soc-3){ cls='free'; txt='분리됨 · 잔량 '+Math.round(v.soc)+'→'+Math.round(xv.soc)+'%'; }
+          else if(fresh&&dc!==null&&dc>20){ cls='free'; txt='분리됨 · 충전기에서 '+mtxt(dc); }
+          else if(fresh&&dm!==null&&dm>AWAY_M){ cls='free'; txt='분리됨 · 충전소 밖 '+mtxt(dm); }
+          else { cls='done'; txt='충전 완료 '+(v.soc!=null?Math.round(v.soc)+'%':'')+' · 연결 미확인'; }
+          who='마지막 '+who; }
+        else { cls='idle'; idle++; txt=s||'대기'; }
+        if(vs.length>1) who+=' 외 '+(vs.length-1);
+      } else idle++;
+      return '<div class="cpc '+cls+'"><div class="n">'+esc(c.ch)+'</div><div class="v">'+esc(who)+'</div><div class="s">'+esc(txt)+'</div></div>';
+    }).join('');
+    el.innerHTML='<h3>🔌 충전기 현황<small>LS-Link · '+esc(hm(LIVE.pushedAt)||'-')+' 기준</small></h3>'+
+      (warn?'<div class="cpw">'+warn+'</div>':'')+
+      (LIVE.loggedOut?'':'<div class="sum">충전중 <b>'+on+'</b> · 충전 완료 <b>'+done+'</b> · 비어 있음 <b>'+idle+'</b> / '+shown.length+'</div><div class="sum" style="font-size:11px;color:var(--muted);margin-top:-4px">※ ELVIS는 차량을 뽑아도 “충전 완료”로 남아 연결 여부를 알 수 없어요. 확실히 연결된 건 <b style="color:#1d6fd6">충전중</b>뿐이고, 차량이 운행 중이거나, 잔량이 줄었거나, 충전기에서 떨어져 있으면 “분리됨”으로 표시해요.</div><div class="cpg">'+tiles+'</div>');
+  }
+
+  var MAIN='bat';
+  function setMain(m){ MAIN=m; document.getElementById('mBat').className='mt'+(m==='bat'?' on':''); document.getElementById('mChg').className='mt'+(m==='chg'?' on':'');
+    document.getElementById('paneBat').style.display=m==='bat'?'block':'none'; document.getElementById('paneChg').style.display=m==='chg'?'block':'none';
+    if(m==='chg') loadLive(); }
+  function refreshNow(){ var b=document.getElementById('rf'), m=document.getElementById('rfmsg'); b.disabled=true; b.textContent='불러오는 중…';
+    Promise.all([load(true), loadLive(true)]).then(function(){
+      b.disabled=false; b.textContent='↻ 지금 불러오기';
+      m.style.display='block';
+      m.textContent='✅ 가장 최근 자료로 바꿨어요 — 배터리 '+((DATA&&DATA.lastCollectedText)||'-').slice(11)+' · 충전기 '+((LIVE&&LIVE.fetchedAt)?new Date(LIVE.fetchedAt).toTimeString().slice(0,5):'-')+' 기준 (현장 즉시 조회는 회사 구글 현황판)';
+      setTimeout(function(){ m.style.display='none'; }, 20000); }); }
+
+  function load(fresh){
+    return getJson('data.json', fresh).then(function(d){ if(!d) throw 0; DATA=d; render(); })
+      .catch(function(){ document.getElementById('meta').textContent='데이터를 불러오지 못했습니다'; });
+  }
+
+  function render(){
+    if(!DATA) return;
+    var d=DATA, c=d.cfg||{warn:50,danger:30,staleMin:25,snapshotHours:2};
+    document.getElementById('meta').textContent = d.lastCollectedText ? ('마지막 수집 '+d.lastCollectedText) : '아직 수집된 데이터가 없습니다';
+    var ago = d.lastCollectedAt ? (Date.now()-new Date(d.lastCollectedAt).getTime())/60000 : null;
+    var st=document.getElementById('stale');
+    if(ago!==null && ago>c.staleMin){ st.style.display='block'; st.textContent='⚠ 마지막 수집이 '+Math.round(ago)+'분 전입니다. 수집 PC 상태를 확인하세요.'; }
+    else st.style.display='none';
+
+    var items, prevMap={};
+    if(TAB==='snap' && d.snapshot){
+      items=d.snapshot.items;
+      if(d.previous) d.previous.items.forEach(function(p){prevMap[p.name]=p.soc;});
+      document.getElementById('secTitle').textContent = d.snapshot.at+' 기준 순위'+(d.previous?' · 변화량은 '+d.previous.at.slice(11)+' 대비':'');
+    } else if(TAB==='snap'){
+      items=[]; document.getElementById('secTitle').textContent='첫 2시간 스냅샷을 기다리는 중입니다';
+    } else {
+      items=(d.latest||[]).slice();
+      document.getElementById('secTitle').textContent=(d.lastCollectedText||'-')+' 수집 기준';
+    }
+    items=applySort(items);
+
+    var socs=items.map(function(v){return v.soc;}).filter(function(s){return s!==null;});
+    var low=socs.filter(function(s){return s<c.danger;}).length;
+    document.getElementById('cCount').textContent=items.length||'-';
+    document.getElementById('cAvg').textContent=socs.length?Math.round(socs.reduce(function(a,b){return a+b;},0)/socs.length)+'%':'-';
+    document.getElementById('cLow').textContent=socs.length?low:'-';
+    document.getElementById('cLowL').textContent=c.danger+'% 미만';
+    document.getElementById('cLowCard').className='card'+(low?' alert':'');
+    var mn=items.find(function(v){return v.soc!==null;});
+    document.getElementById('cMin').textContent=mn?Math.round(mn.soc)+'%':'-';
+    document.getElementById('cMinL').textContent=mn?'최저 '+mn.name:'최저';
+
+    if(!items.length){ document.getElementById('list').innerHTML='<div class="empty">표시할 데이터가 없습니다</div>'; return; }
+    document.getElementById('list').innerHTML=items.map(function(v){
+      var lag=minsAgo(v.dataTime), lagTxt=(lag!==null&&lag>30)?'통신 '+(lag>120?Math.round(lag/60)+'시간':Math.round(lag)+'분')+' 전':(v.acc==1?'운행중':'정지');
+      var dl='';
+      if(TAB==='snap'&&prevMap[v.name]!==undefined&&v.soc!==null&&prevMap[v.name]!==null){
+        var diff=Math.round(v.soc-prevMap[v.name]);
+        dl=diff<0?'<span class="dl down">▼'+(-diff)+'</span>':diff>0?'<span class="dl up">▲'+diff+'</span>':'<span class="dl">–</span>';
+      } else dl='<span class="dl"></span>';
+      var w=v.soc===null?0:Math.max(2,Math.min(100,v.soc));
+      return '<div class="tile '+cls(v.soc,c)+((lag!==null&&lag>30)?' lag':'')+'">'+
+        '<div class="tn">'+esc(v.name)+'</div><div class="tr">'+(v.battRank?esc(v.battRank)+'위':'')+'</div>'+
+        '<div class="tp">'+(v.soc===null?'-':Math.round(v.soc)+'%')+'</div>'+
+        '<div class="tb"><i style="width:'+w+'%;background:'+color(v.soc,c)+'"></i></div>'+
+        '<div class="ts"><span>'+esc(lagTxt)+'</span>'+dl+'</div>'+
+      '</div>';
+    }).join('');
+  }
+</script>
+</body>
+</html>
