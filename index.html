@@ -233,7 +233,11 @@
   function getJson(name, fresh){
     var had = !!PW;
     return getRaw(name, fresh).then(unwrap).catch(function(e){
-      if (e==='BADPW' && had) lockScreen('암호가 바뀌었습니다. 새 암호를 입력하세요');
+      // raw 주소는 몇 분 캐시됨 → 암호를 바꾼 직후 옛 자료가 올 수 있으니 최신본(API)으로 한 번 더 확인
+      if (e==='BADPW' && !fresh) return getRaw(name, true).then(unwrap);
+      throw e;
+    }).catch(function(e){
+      if (e==='BADPW' && had && PW) lockScreen('암호가 바뀌었습니다. 새 암호를 입력하세요');
       return null; });
   }
   function loadLive(fresh){ return getJson('live.json', fresh).then(function(d){ if(d){ LIVE=d; renderLive(); } }); }
